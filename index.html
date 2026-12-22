@@ -24,21 +24,21 @@
 <script>
 /*
   Study 2 random-assignment page (no data is stored or sent anywhere by this page).
-  Connect opens:  <this page>?p=<PRODUCT>&participantId=...&assignmentId=...&projectId=...
+  Connect opens:  <this page>?p=<PRODUCT>&aka_connect_id=...&assignmentId=...&projectId=...
+  (Connect projects use aka_connect_id as the participant parameter; participantId also works.)
   The page picks one of the product's 4 survey versions from a hash of the Connect ID,
   so the same person always gets the same version, and sends them to SurveyCake with
-  the ID pre-filled in question 3 (?ssn3=<ID>).
+  the ID pre-filled in the Connect ID question (alias connect_id).
 
-  CELLS: replace the SurveyCake short codes with the MAIN-study surveys before launch.
-  Order is 00 Neither, 01 InfoOnly, 10 EmoOnly, 11 EmoInfo.
-  (Values below are the 2026-12 pretest surveys, used only for testing.)
+  MAIN STUDY surveys (2026-12-22, no authorship label): per product [Emotional (EmoOnly), Informational (InfoOnly)].
 */
 var CELLS = {
-  G: ["K2DeA", "x63Nz", "8rnRa", "YNwbA"],   // Godiva   (pretest codes - replace)
-  D: ["9KnRx", "70nRn", "lAx4p", "b79LW"]    // Dyson    (pretest codes - replace)
-  // A: AirPods, J: Jo Malone - add before launch
+  G: ["g4w2L", "GAoZz"],   // Godiva    (code GDMAIN)
+  D: ["oXYrW", "NoQdk"],   // Dyson     (code DYMAIN; emotional = v2)
+  A: ["WpNWB", "8rndK"],   // AirPods   (code APMAIN)
+  J: ["wdGYP", "rVMK8"]    // Jo Malone (code JMMAIN)
 };
-var ID_FIELD = "ssn3";          // SurveyCake question 3 = Connect ID
+var ID_FIELD = "aka_connect_id"; // SurveyCake Connect ID question (alias connect_id)
 var SALT = "study2-main";       // change to re-randomize for a new wave
 
 function fnv1a(str){            // 32-bit FNV-1a hash
@@ -61,7 +61,7 @@ function go(product, pid){
 
 var q = new URLSearchParams(window.location.search);
 var product = (q.get("p") || "").toUpperCase();
-var pid = (q.get("participantId") || q.get("participant_id") || "").trim();
+var pid = (q.get("aka_connect_id") || q.get("participantId") || q.get("participant_id") || "").trim();
 
 if (!CELLS[product]){
   document.getElementById("msg").textContent = "This study link is incomplete. Please return to CloudResearch Connect and open the study again.";
