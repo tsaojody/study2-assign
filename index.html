@@ -30,14 +30,22 @@
   so the same person always gets the same version, and sends them to SurveyCake with
   the ID pre-filled in the Connect ID question (alias connect_id).
 
-  MAIN STUDY surveys (2026-12-22, no authorship label): per product [Emotional (EmoOnly), Informational (InfoOnly)].
+  MAIN STUDY surveys (2026-12-25, Jody: four versions per product, 2:2:1:1).
+  Each product lists 6 slots: EmoOnly x2, InfoOnly x2, EmoInfo x1, Neither x1, so the hash
+  sends 1/3 to EmoOnly, 1/3 to InfoOnly, 1/6 to EmoInfo and 1/6 to Neither.
+  Survey titles: M1 = EmoOnly, M3 = InfoOnly, M6 = EmoInfo, M5 = Neither (all built and verified 12-25).
+  For a top-up wave, list only the under-filled versions (e.g. ["70o3P"]) and change SALT.
 */
-var CELLS = {
-  G: ["g4w2L", "GAoZz"],   // Godiva    (code GDMAIN)
-  D: ["oXYrW", "NoQdk"],   // Dyson     (code DYMAIN; emotional = v2)
-  A: ["WpNWB", "8rndK"],   // AirPods   (code APMAIN)
-  J: ["wdGYP", "rVMK8"]    // Jo Malone (code JMMAIN)
+var V = {
+  //      EmoOnly   InfoOnly  EmoInfo      Neither          completion code
+  G: ["g4w2L", "GAoZz", "YNAm2", "70o3P"],   // Godiva    GDMAIN
+  D: ["oXYrW", "NoQdk", "NoKbM", "eOZYX"],   // Dyson     DYMAIN (emotional = v2)
+  A: ["WpNWB", "8rndK", "wdoge", "vlR6O"],   // AirPods   APMAIN
+  J: ["wdGYP", "rVMK8", "rVq27", "0aQoL"]    // Jo Malone JMMAIN
 };
+var WEIGHTS = [2, 2, 1, 1];      // EmoOnly : InfoOnly : EmoInfo : Neither
+var CELLS = {};
+for (var p in V){ CELLS[p] = []; for (var k = 0; k < V[p].length; k++) for (var w = 0; w < WEIGHTS[k]; w++) CELLS[p].push(V[p][k]); }
 var ID_FIELD = "aka_connect_id"; // SurveyCake Connect ID question (alias connect_id)
 var SALT = "study2-main";       // change to re-randomize for a new wave
 
